@@ -5,16 +5,16 @@
   <title>Loading Animation Simulator</title>
 </head>
 <body style="font-family: monospace; text-align: center; padding-top: 100px; background-color: #f4f4f4;">
-
   <div id="loader" style="font-size: 2rem; margin-bottom: 20px;">Loading...</div>
   <div id="status">Please wait</div>
 
   <script>
   // This is the function declaration which will be run every 500 milleseconds un
     function runLoadingAnimation() {
+      // Getting these from DOM
       const loader = document.getElementById("loader");
       const status = document.getElementById("status");
-
+      // These variables exist outside the loop and therefore are preserved
       const frames = ["⏳", "⌛", ".", "..", "..."];
       let index = 0;
       let cycleCount = 0;
@@ -23,6 +23,7 @@
       const interval = setInterval(() => {
         // This uses modulus in a useful way to loop through an array even if it goes over the array length
         loader.textContent = frames[index % frames.length];
+        // Increments the index
         index++;
         if (index % frames.length === 0) {
           cycleCount++;
@@ -34,8 +35,9 @@
         }
       }, 500); // This 500 represents the milleseconds delay
 // One thing that is confusing me is how the function continues to loop, it seems like it should only run once
+// Okay so it actually loops without while or for, instead by calling back every 500 ms through the funciton
+// This repeats until the interval is cleared.
     }
-
     runLoadingAnimation();
     // This calls the function and code can proceed past this without having to wait
     // Added this print to demonstrate

@@ -1,0 +1,1 @@
+This code was quite confusing since I have never done async programming before, still it eventually made sense. I like how the animation makes it clearer what async is doing. Just to make the code more clear I demonstrated that the function was not happening syncronously by adding a print statement.
